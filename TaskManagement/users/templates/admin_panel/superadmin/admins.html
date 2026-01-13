@@ -1,0 +1,12 @@
+<h2>Admins</h2>
+
+<table border="1">
+<tr>
+    <th>Username</th>
+</tr>
+{% for admin in admins %}
+<tr>
+    <td>{{ admin.username }}</td>
+</tr>
+{% endfor %}
+</table>

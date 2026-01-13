@@ -1,0 +1,20 @@
+<h2>My Tasks</h2>
+
+<table border="1">
+<tr>
+    <th>Title</th>
+    <th>Status</th>
+    <th>Action</th>
+</tr>
+{% for task in tasks %}
+<tr>
+    <td>{{ task.title }}</td>
+    <td>{{ task.status }}</td>
+    <td>
+        {% if task.status != 'COMPLETED' %}
+        <a href="{% url 'complete-task' task.id %}">Complete</a>
+        {% endif %}
+    </td>
+</tr>
+{% endfor %}
+</table>

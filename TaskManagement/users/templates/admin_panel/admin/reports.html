@@ -1,0 +1,18 @@
+<h2>Task Reports</h2>
+
+<table border="1">
+<tr>
+    <th>Task</th>
+    <th>User</th>
+    <th>Report</th>
+    <th>Hours</th>
+</tr>
+{% for task in tasks %}
+<tr>
+    <td>{{ task.title }}</td>
+    <td>{{ task.assigned_to.username }}</td>
+    <td>{{ task.completion_report }}</td>
+    <td>{{ task.worked_hours }}</td>
+</tr>
+{% endfor %}
+</table>

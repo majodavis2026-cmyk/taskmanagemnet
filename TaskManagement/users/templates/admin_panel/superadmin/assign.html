@@ -1,0 +1,21 @@
+<h2>Assign User to Admin</h2>
+
+<form method="post">
+    {% csrf_token %}
+
+    <label>User</label><br>
+    <select name="user">
+        {% for user in users %}
+        <option value="{{ user.id }}">{{ user.username }}</option>
+        {% endfor %}
+    </select><br><br>
+
+    <label>Admin</label><br>
+    <select name="admin">
+        {% for admin in admins %}
+        <option value="{{ admin.id }}">{{ admin.username }}</option>
+        {% endfor %}
+    </select><br><br>
+
+    <button type="submit">Assign</button>
+</form>

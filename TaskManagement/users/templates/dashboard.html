@@ -1,0 +1,48 @@
+{% extends 'admin_panel/base.html' %}
+
+{% block content %}
+<h3>Dashboard</h3>
+
+{% if request.user.userprofile.role.name == 'SUPERADMIN' %}
+    <p>Welcome SuperAdmin</p>
+    <ul>
+        <li>Manage Users</li>
+        <li>Manage Admins</li>
+        <li>View All Tasks</li>
+    </ul>
+{% elif request.user.userprofile.role.name == 'ADMIN' %}
+    <p>Welcome Admin</p>
+    <ul>
+        <li>Assign Tasks</li>
+        <li>View User Tasks</li>
+    </ul>
+{% endif %}
+
+{% endblock %}
+
+{% extends 'admin_panel/base.html' %}
+
+{% block content %}
+<h2>SuperAdmin Dashboard</h2>
+
+<ul>
+    <li><a href="{% url 'manage-users' %}">Manage Users</a></li>
+    <li><a href="{% url 'manage-admins' %}">Manage Admins</a></li>
+    <li><a href="{% url 'assign-users' %}">Assign Users to Admins</a></li>
+    <li><a href="{% url 'all-tasks' %}">View All Tasks</a></li>
+    <li><a href="{% url 'all-reports' %}">View Completion Reports</a></li>
+</ul>
+{% endblock %}
+
+
+{% extends 'admin_panel/base.html' %}
+
+{% block content %}
+<h2>Admin Dashboard</h2>
+
+<ul>
+    <li><a href="{% url 'admin-create-task' %}">Create Task</a></li>
+    <li><a href="{% url 'admin-view-tasks' %}">View User Tasks</a></li>
+    <li><a href="{% url 'admin-view-reports' %}">View Reports</a></li>
+</ul>
+{% endblock %}
